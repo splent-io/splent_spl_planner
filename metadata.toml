@@ -1,0 +1,10 @@
+[spl]
+name = "planner_spl"
+description = "plannER: organizador personal (calendarios, tareas estilo Asana, notas)"
+
+[spl.uvl]
+mirror = "uvlhub.io"
+doi = ""
+concept_doi = ""
+version = ""
+file = "planner_spl.uvl"

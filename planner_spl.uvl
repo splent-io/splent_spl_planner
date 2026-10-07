@@ -1,0 +1,74 @@
+features
+	planner_spl
+		mandatory
+			auth {org 'splent-io', package 'splent_feature_auth'}
+		mandatory
+			public {org 'splent-io', package 'splent_feature_public'}
+		optional
+			redis {org 'splent-io', package 'splent_feature_redis'}
+		optional
+			mail {org 'splent-io', package 'splent_feature_mail'}
+		optional
+			confirmemail {org 'splent-io', package 'splent_feature_confirmemail'}
+		optional
+			profile {org 'splent-io', package 'splent_feature_profile'}
+		optional
+			signup {org 'splent-io', package 'splent_feature_signup'}
+		optional
+			reset {org 'splent-io', package 'splent_feature_reset'}
+		optional
+			admin {org 'splent-io', package 'splent_feature_admin'}
+		optional
+			mailhog {org 'splent-io', package 'splent_feature_mailhog'}
+		optional
+			phpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}
+		optional
+			nginx {org 'splent-io', package 'splent_feature_nginx'}
+			planner_calendars {org 'splent-io', package 'splent_feature_planner_calendars'}
+			planner_tasks {org 'splent-io', package 'splent_feature_planner_tasks'}
+			planner_calendarview {org 'splent-io', package 'splent_feature_planner_calendarview'}
+			planner_notes {org 'splent-io', package 'splent_feature_planner_notes'}
+			planner_sharing {org 'splent-io', package 'splent_feature_planner_sharing'}
+			auth_planner {org 'splent-io', package 'splent_feature_auth_planner'}
+			signup_planner {org 'splent-io', package 'splent_feature_signup_planner'}
+			profile_planner {org 'splent-io', package 'splent_feature_profile_planner'}
+		mandatory
+			theme {org 'splent-io', package 'splent_feature_theme'}
+		mandatory
+			settings {org 'splent-io', package 'splent_feature_settings'}
+		mandatory
+			session_type
+				alternative
+					session_redis {org 'splent-io', package 'splent_feature_session_redis'}
+					session_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}
+constraints
+	profile_planner => auth
+	profile_planner => planner_calendars
+	profile_planner => profile
+	signup_planner => auth
+	signup_planner => planner_calendars
+	signup_planner => signup
+	auth_planner => auth
+	auth_planner => planner_calendars
+	signup => auth
+	planner_sharing => auth
+	planner_sharing => planner_calendars
+	planner_sharing => planner_tasks
+	planner_notes => auth
+	planner_notes => planner_calendars
+	planner_calendarview => auth
+	planner_calendarview => planner_calendars
+	planner_calendarview => planner_tasks
+	planner_tasks => auth
+	planner_tasks => planner_calendars
+	planner_calendars => auth
+	public => theme
+	theme => settings
+	admin => auth
+	profile => auth
+	confirmemail => mail
+	confirmemail => auth
+	reset => mail
+	reset => auth
+	mailhog => mail
+	session_redis => redis
