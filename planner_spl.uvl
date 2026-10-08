@@ -29,6 +29,7 @@ features
 			planner_calendarview {org 'splent-io', package 'splent_feature_planner_calendarview'}
 			planner_notes {org 'splent-io', package 'splent_feature_planner_notes'}
 			planner_sharing {org 'splent-io', package 'splent_feature_planner_sharing'}
+			planner_recurrence {org 'splent-io', package 'splent_feature_planner_recurrence'}
 			auth_planner {org 'splent-io', package 'splent_feature_auth_planner'}
 			signup_planner {org 'splent-io', package 'splent_feature_signup_planner'}
 			profile_planner {org 'splent-io', package 'splent_feature_profile_planner'}
@@ -51,6 +52,9 @@ constraints
 	auth_planner => auth
 	auth_planner => planner_calendars
 	signup => auth
+	planner_recurrence => auth
+	planner_recurrence => planner_calendars
+	planner_recurrence => planner_tasks
 	planner_sharing => auth
 	planner_sharing => planner_calendars
 	planner_sharing => planner_tasks
