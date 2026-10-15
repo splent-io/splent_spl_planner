@@ -33,6 +33,7 @@ features
 			auth_planner {org 'splent-io', package 'splent_feature_auth_planner'}
 			signup_planner {org 'splent-io', package 'splent_feature_signup_planner'}
 			profile_planner {org 'splent-io', package 'splent_feature_profile_planner'}
+			task_notifications {org 'splent-io', package 'splent_feature_task_notifications'}
 		mandatory
 			theme {org 'splent-io', package 'splent_feature_theme'}
 		mandatory
@@ -43,6 +44,12 @@ features
 					session_redis {org 'splent-io', package 'splent_feature_session_redis'}
 					session_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}
 constraints
+	task_notifications => auth
+	task_notifications => calendars
+	task_notifications => tasks
+	task_notifications => mail
+	task_notifications => calendar_sharing
+	task_notifications => profile
 	profile_planner => auth
 	profile_planner => calendars
 	profile_planner => profile
