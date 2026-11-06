@@ -34,6 +34,9 @@ features
 			signup_planner {org 'splent-io', package 'splent_feature_signup_planner'}
 			profile_planner {org 'splent-io', package 'splent_feature_profile_planner'}
 			task_notifications {org 'splent-io', package 'splent_feature_task_notifications'}
+			elasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}
+			task_search {org 'splent-io', package 'splent_feature_task_search'}
+			week_planner {org 'splent-io', package 'splent_feature_week_planner'}
 		mandatory
 			theme {org 'splent-io', package 'splent_feature_theme'}
 		mandatory
@@ -44,6 +47,12 @@ features
 					session_redis {org 'splent-io', package 'splent_feature_session_redis'}
 					session_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}
 constraints
+	week_planner => auth
+	week_planner => calendars
+	task_search => auth
+	task_search => calendars
+	task_search => tasks
+	task_search => elasticsearch
 	task_notifications => auth
 	task_notifications => calendars
 	task_notifications => tasks
